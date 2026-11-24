@@ -6,12 +6,14 @@
 #include "USV.hpp"
 #include "HUD.hpp"
 #include "threepp/helpers/CameraHelper.hpp"
-#include "SplitView.hpp"
+#include "StereoCamera.hpp"
+#include "threepp/renderers/RenderTarget.hpp"
+
 
 using namespace threepp;
 //todo make paths relative to the project
 
-
+#
 
 
 
@@ -45,6 +47,8 @@ int main() {
     const int height = 900;
     Canvas canvas("DEMO", {{"vsync", false}, {"size", WindowSize{width, height}}});
     VulkanRenderer renderer{canvas};
+    RenderTarget leftCamera(300,300,{});
+    RenderTarget rightCamera{300,300,{}};
 
 
     PerspectiveCamera camera(50.f, canvas.aspect(), 0.1f, 2000.f);
@@ -73,7 +77,7 @@ int main() {
 
     PerspectiveCamera boatCamera(50.f, canvas.aspect(), 0.01, 1000);
 
-    SplitView stereo(boatCamera, usv.getLenseDistance());
+    StereoCamera stereo(boatCamera, usv.getLenseDistance());
 
 
     sceneManager.addToScene(stereo.getCamera());
@@ -99,6 +103,7 @@ int main() {
             boatCamera.position = usv.getCameraCenter();
             stereo.update(renderer, canvas.size(), boatCamera.position);
             renderer.render(*sceneManager.getScene(), boatCamera);
+
         } else {
             stereo.hideView(renderer);
             renderer.render(*sceneManager.getScene(), camera);

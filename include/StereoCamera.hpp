@@ -4,9 +4,9 @@
 
 #ifndef PATH_PLANNER_SPLITVIEW_HPP
 #define PATH_PLANNER_SPLITVIEW_HPP
-class SplitView {
+class StereoCamera {
 public:
-    SplitView(PerspectiveCamera& camera, float lenseDistance) {
+    StereoCamera(PerspectiveCamera& camera, float lenseDistance) {
         m_stereoCamera = Group::create();
         m_leftCamera=PerspectiveCamera::create();
         m_rightCamera=PerspectiveCamera::create();
@@ -41,6 +41,10 @@ public:
     std::pair<std::shared_ptr<CameraHelper>, std::shared_ptr<CameraHelper>> getHelpers()
     {
         return {m_leftHelper, m_rightHelper};
+    }
+
+    auto encodeImage(std::vector<unsigned char> image) {
+
     }
 
 
