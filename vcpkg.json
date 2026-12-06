@@ -24,7 +24,7 @@
     },
     "vulkan-memory-allocator",
     "assimp",
-    "opencv4"
-
+    "opencv4",
+    "sockpp"
   ]
 }

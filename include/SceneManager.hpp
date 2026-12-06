@@ -27,7 +27,7 @@ public:
             //m_scene->add(m_ocean);
 
             RGBELoader rgbe;
-            auto env = rgbe.load("/home/amadeus/Desktop/path_planner/assets/autumn_field_puresky_2k.hdr");
+            auto env = rgbe.load(PROJECT_SOURCE_DIR"/assets/autumn_field_puresky_2k.hdr");
 
             m_scene->background=env;
         }

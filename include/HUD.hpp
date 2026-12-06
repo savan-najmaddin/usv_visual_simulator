@@ -11,11 +11,11 @@ class HUD {
 public:
     HUD(SceneManager hudScene) {
         m_hud = Group::create();
-        std::shared_ptr<Sprite> map = makeSprite("/home/amadeus/Desktop/path_planner/assets/png/map.png");
+        std::shared_ptr<Sprite> map = makeSprite(PROJECT_SOURCE_DIR"/assets/png/map.png");
         map->name="map";
         map->scale.set(300, 300, 1);       // size in pixels
         map->position.set(170, 170, 0);    // centre of the sprite, in pixels from bottom-left
-        auto compass = makeSprite("/home/amadeus/Desktop/path_planner/assets/png/compass.png");
+        auto compass = makeSprite(PROJECT_SOURCE_DIR"/assets/png/compass.png");
         compass->scale.set(300,300,1);
         compass->position.set(170,170,0);
 

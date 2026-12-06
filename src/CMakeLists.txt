@@ -12,4 +12,5 @@ target_link_libraries(${CMAKE_PROJECT_NAME}Lib PUBLIC
         imgui::imgui
         assimp::assimp
         ${OpenCV_LIBS}
+        simple_socket
 )

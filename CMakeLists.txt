@@ -5,6 +5,18 @@ set(CMAKE_CXX_STANDARD 20)
 
 include(FetchContent)
 
+set(SIMPLE_SOCKET_BUILD_TESTS OFF)
+set(SIMPLE_SOCKET_WITH_TLS OFF)
+set(SIMPLE_SOCKET_WITH_MQTT OFF)
+set(SIMPLE_SOCKET_WITH_MODBUS OFF)
+set(SIMPLE_SOCKET_WITH_MEMORY OFF)
+set(SIMPLE_SOCKET_WITH_WEBSOCKETS OFF)
+FetchContent_Declare(
+        SimpleSocket
+        GIT_REPOSITORY https://github.com/markaren/SimpleSocket.git
+)
+FetchContent_MakeAvailable(SimpleSocket)
+
 
 
 FetchContent_Declare(
@@ -35,6 +47,7 @@ add_subdirectory(src)
 
 add_executable(${CMAKE_PROJECT_NAME} src/main.cpp)
 target_link_libraries(${CMAKE_PROJECT_NAME} PUBLIC ${CMAKE_PROJECT_NAME}Lib)
+target_compile_definitions(${CMAKE_PROJECT_NAME}Lib PUBLIC PROJECT_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 
 
 

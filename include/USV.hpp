@@ -48,7 +48,7 @@ private:
     float m_lenseDistance;
 
     auto initBody() {
-        auto userBoat = m_loader.load("/home/amadeus/Desktop/path_planner/assets/simp_usv.obj");
+        auto userBoat = m_loader.load(PROJECT_SOURCE_DIR"/assets/simp_usv.obj");
         //userBoat->rotateX(-std::numbers::pi / 2);
         return userBoat;
     }
@@ -126,9 +126,9 @@ private:
 
         std::vector<std::shared_ptr<Group> > propulsionSystem;
         for (int i = 0; i < 4; i++) {
-            auto servo = m_loader.load("/home/amadeus/Desktop/path_planner/assets/thruster.obj");
+            auto servo = m_loader.load(PROJECT_SOURCE_DIR"/assets/thruster.obj");
             servo->name="servo"+std::to_string(i);
-            auto propeller = m_loader.load("/home/amadeus/Desktop/path_planner/assets/propeller.obj");
+            auto propeller = m_loader.load(PROJECT_SOURCE_DIR"/assets/propeller.obj");
             propeller->name="propeller"+std::to_string(i);
             servo->add(propeller);
             auto pos = thrusterPositions[i];
