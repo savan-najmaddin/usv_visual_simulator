@@ -45,9 +45,9 @@ find_package(OpenCV REQUIRED)
 
 add_subdirectory(src)
 
-add_executable(${CMAKE_PROJECT_NAME} src/main.cpp)
-target_link_libraries(${CMAKE_PROJECT_NAME} PUBLIC ${CMAKE_PROJECT_NAME}Lib)
-target_compile_definitions(${CMAKE_PROJECT_NAME}Lib PUBLIC PROJECT_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
+add_executable(${PROJECT_NAME} src/main.cpp)
+target_link_libraries(${PROJECT_NAME} PUBLIC ${PROJECT_NAME}Lib)
+target_compile_definitions(${PROJECT_NAME}Lib PUBLIC PROJECT_SOURCE_DIR="${PROJECT_SOURCE_DIR}")
 
 
 

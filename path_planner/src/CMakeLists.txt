@@ -1,12 +1,12 @@
-add_library(${CMAKE_PROJECT_NAME}Lib
+add_library(${PROJECT_NAME}Lib
         Object.cpp
         SceneManager.cpp)
 
-target_include_directories(${CMAKE_PROJECT_NAME}Lib PUBLIC
-${CMAKE_SOURCE_DIR}/include)
+target_include_directories(${PROJECT_NAME}Lib PUBLIC
+${PROJECT_SOURCE_DIR}/include)
 
 
-target_link_libraries(${CMAKE_PROJECT_NAME}Lib PUBLIC
+target_link_libraries(${PROJECT_NAME}Lib PUBLIC
         threepp::threepp
         Eigen3::Eigen
         imgui::imgui

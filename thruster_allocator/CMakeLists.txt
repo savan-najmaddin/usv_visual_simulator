@@ -17,35 +17,10 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(SimpleSocket)
 
-FetchContent_Declare(
-        Eigen
-        GIT_REPOSITORY https://gitlab.com/libeigen/eigen.git
-        GIT_TAG 3.4.0
-        GIT_SHALLOW TRUE
-        GIT_PROGRESS TRUE)
-set(EIGEN_BUILD_CMAKE_PACKAGE ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(Eigen)
-
-FetchContent_Declare(
-        osqp
-        GIT_REPOSITORY https://github.com/osqp/osqp.git
-        GIT_TAG v1.0.0
-        GIT_SHALLOW TRUE
-        OVERRIDE_FIND_PACKAGE)
-set(OSQP_BUILD_SHARED_LIB OFF CACHE BOOL "" FORCE)
-set(OSQP_BUILD_DEMO_EXE OFF CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(osqp)
-add_library(osqp::osqp ALIAS osqpstatic)
-
-set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
-set(OSQP_IS_V1 TRUE)
-set(OSQP_IS_V1_FINAL TRUE)
-FetchContent_Declare(
-        OsqpEigen
-        GIT_REPOSITORY https://github.com/robotology/osqp-eigen.git
-        GIT_TAG v0.10.0
-        GIT_SHALLOW TRUE)
-FetchContent_MakeAvailable(OsqpEigen)
+if(NOT TARGET Eigen3::Eigen)
+    find_package(Eigen3 CONFIG REQUIRED)
+endif()
+find_package(OsqpEigen CONFIG REQUIRED)
 
 FetchContent_Declare(
         json

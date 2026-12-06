@@ -25,6 +25,7 @@
     "vulkan-memory-allocator",
     "assimp",
     "opencv4",
-    "sockpp"
+    "sockpp",
+    "osqp-eigen"
   ]
 }
