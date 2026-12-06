@@ -12,6 +12,9 @@
 #include <opencv2/imgproc.hpp>
 #include <opencv2/highgui.hpp>
 #include <simple_socket/TCPSocket.hpp>
+#include <atomic>
+#include <mutex>
+#include <thread>
 
 using namespace threepp;
 //todo make paths relative to the project
@@ -62,6 +65,72 @@ struct States {
 };
 
 
+class AllocatorServer {
+public:
+    explicit AllocatorServer(uint16_t port) : m_server(port) {
+        m_thread = std::thread([this] { run(); });
+    }
+
+    ~AllocatorServer() {
+        m_running = false;
+        m_server.close();
+        {
+            std::lock_guard lock(m_mutex);
+            if (m_connection) m_connection->close();
+        }
+        m_thread.join();
+    }
+
+    std::array<double, 4> getPWM() const {
+        std::lock_guard lock(m_mutex);
+        return m_pwm;
+    }
+
+    std::array<double, 4> getAngle() const {
+        std::lock_guard lock(m_mutex);
+        return m_angle;
+    }
+
+private:
+    simple_socket::TCPServer m_server;
+    std::unique_ptr<simple_socket::SimpleConnection> m_connection;
+    std::thread m_thread;
+    mutable std::mutex m_mutex;
+    std::atomic<bool> m_running{true};
+    std::array<double, 4> m_pwm{};
+    std::array<double, 4> m_angle{};
+
+    void run() {
+        auto connection = m_server.accept();
+        if (!connection || !m_running) return;
+        auto* conn = connection.get();
+        {
+            std::lock_guard lock(m_mutex);
+            m_connection = std::move(connection);
+        }
+
+        std::array<uint8_t, 1024> buffer{};
+        std::string pending;
+        while (m_running) {
+            const int bytesRead = conn->read(buffer);
+            if (bytesRead <= 0) break;
+            pending.append(reinterpret_cast<const char*>(buffer.data()), bytesRead);
+
+            size_t newline;
+            while ((newline = pending.find('\n')) != std::string::npos) {
+                const auto msg = json::parse(pending.substr(0, newline), nullptr, false);
+                pending.erase(0, newline + 1);
+                if (msg.is_discarded()) continue;
+
+                std::lock_guard lock(m_mutex);
+                m_pwm = msg["pwm"].get<std::array<double, 4>>();
+                m_angle = msg["angle"].get<std::array<double, 4>>();
+            }
+        }
+    }
+};
+
+
 
 int main() {
     const int width = 1600/2;
@@ -71,6 +140,9 @@ int main() {
     RenderTarget leftCamera(300,300,{});
     RenderTarget rightCamera{300,300,{}};
 
+
+    AllocatorServer allocatorServer(8081);
+    States states{};
 
     simple_socket::TCPServer server(8080);
     std::cout << "waiting for dynamics on port 8080..." << std::endl;
@@ -143,6 +215,9 @@ int main() {
 
 
     canvas.animate([&] {
+        states.pwm = allocatorServer.getPWM();
+        states.angle = allocatorServer.getAngle();
+
         renderer.autoClear = true;
         boatCamera.position = usv.getCameraCenter();
 
