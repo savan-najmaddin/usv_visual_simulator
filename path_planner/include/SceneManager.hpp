@@ -23,8 +23,8 @@ public:
             initializeSun();
             m_scene->add(m_sun);
 
-            //initializeOcean();
-            //m_scene->add(m_ocean);
+            initializeOcean();
+            m_scene->add(m_ocean);
 
             RGBELoader rgbe;
             auto env = rgbe.load(PROJECT_SOURCE_DIR"/assets/autumn_field_puresky_2k.hdr");

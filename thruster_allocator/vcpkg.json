@@ -4,6 +4,10 @@
   "dependencies": [
     "osqp-eigen",
     "eigen3",
-    "nlohmann-json"
+    "nlohmann-json",
+    {
+      "name": "sdl3",
+      "default-features": false
+    }
   ]
 }

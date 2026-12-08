@@ -78,6 +78,10 @@ public:
     const Vector4d getRPM() {
         return m_rpm;
     }
+    // Force actually produced by the thrusters, tau = T(alpha) * f, as [X, Y, N]
+    Vector3d getAchievedForce() {
+        return updateThrustConf(m_alph0) * m_f0;
+    }
 private:
     // NB! bytt avstanden fra thrust til cg, men ikke fortegn
     // avstand fra thrust til CG
@@ -263,6 +267,7 @@ private:
 
 
     void initSolver() {
+        m_solver.settings()->setVerbosity(false);
         m_solver.data()->setNumberOfVariables(11);
         m_solver.data()->setNumberOfConstraints(11);
         m_solver.data()->setLowerBound(m_lowerBound);

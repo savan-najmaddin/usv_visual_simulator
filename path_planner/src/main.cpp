@@ -77,10 +77,9 @@ int main() {
     auto conn = server.accept(); // block until a client connects
 
     PerspectiveCamera camera(50.f, canvas.aspect(), 0.1f, 2000.f);
-    camera.position.set(40.f, 18.f, 60.f);
-
-    OrbitControls controls{camera, canvas};
-    controls.update();
+    // Third-person camera: fixed offset behind and above the boat (scene units)
+    const float cameraBehind = 30.f;
+    const float cameraAbove = 12.f;
 
     SceneManager sceneManager(canvas, renderer, true);
 
@@ -119,6 +118,8 @@ int main() {
     bool manual = false;
     std::array<float, 4> manualAngle{};
     std::array<float, 4> manualRpm{0, 0, 0, 0};
+
+    double heading = 0.0; // latest boat heading psi [rad]
 
     ImguiFunctionalContext ui(canvas, renderer, [&] {
         ImGui::Checkbox("manual thrusters", &manual);
@@ -171,13 +172,21 @@ int main() {
             usv.updatePropulsionSystem(angle, rpm);
         } else if (auto s = autoStates.latest()) {
             usv.updatePropulsionSystem(s->angle, s->rpm);
+            usv.setPose(s->states);
+            heading = s->states[2];
         }
+        hud.setHeading(heading);
 
+        // Third-person view: behind the bow direction (north = +x, east = +z, see USV::setPose)
+        const Vector3& boat = usv.getUSV()->position;
+        camera.position.set(boat.x - cameraBehind * std::cos(heading), boat.y + cameraAbove,
+                            boat.z - cameraBehind * std::sin(heading));
+        camera.lookAt(boat);
 
         renderer.autoClear = true;
         boatCamera.position = usv.getCameraCenter();
 
-        stereo.update(boatCamera.position);
+        stereo.update(boatCamera.position, heading);
         renderer.render(*sceneManager.getScene(), camera);
 
         renderer.autoClear = false;
@@ -186,7 +195,6 @@ int main() {
         renderer.render(*hudScene.getScene(), *hud.getCamera());
 
         ui.render();
-        controls.update();
         //todo 60fps
     });
 }

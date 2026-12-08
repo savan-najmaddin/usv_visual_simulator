@@ -70,9 +70,11 @@ public:
         m_rightHelper->visible=true;
     }
 
-    void update(Vector3& cameraposition) {
+    // Follow the boat's camera mount. heading is the NED heading psi in radians.
+    void update(Vector3& cameraposition, double heading = 0.0) {
 
         m_stereoCamera->position=cameraposition;
+        m_stereoCamera->rotation.y = static_cast<float>(-heading); // same convention as USV::setPose
     }
 
     void saveImages(VulkanRenderer& renderer) const {

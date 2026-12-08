@@ -25,6 +25,7 @@ FetchContent_MakeAvailable(SimpleSocket)
 find_package(OsqpEigen CONFIG REQUIRED)
 find_package(Eigen3 CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
+find_package(SDL3 CONFIG REQUIRED)
 
 add_subdirectory(src)
 
