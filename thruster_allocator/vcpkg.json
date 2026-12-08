@@ -1,0 +1,9 @@
+{
+  "name": "thruster-allocator",
+  "version": "1.0.0",
+  "dependencies": [
+    "osqp-eigen",
+    "eigen3",
+    "nlohmann-json"
+  ]
+}

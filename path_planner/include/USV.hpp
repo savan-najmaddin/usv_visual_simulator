@@ -35,6 +35,14 @@ public:
         return m_lenseDistance;
     }
 
+    void updatePropulsionSystem(std::array<double, 4> servoAngle, std::array<double, 4> rpm) {
+        for (int i = 0; i<4; i++) {
+            m_propeller[i]->rotateX(rpm[i]);
+            m_servo[i]->rotation.z = servoAngle[i];
+        }
+
+    }
+
 
 
     //todo make code for stereo camera and object detection.
@@ -42,6 +50,8 @@ public:
 
 private:
     std::shared_ptr<Group> m_usv;
+    std::array<std::shared_ptr<Group>, 4> m_servo;
+    std::array<std::shared_ptr<Group>, 4> m_propeller;
     std::shared_ptr<Group> m_selene;
     std::shared_ptr<Group> m_camera;
     AssimpLoader m_loader;
@@ -127,9 +137,9 @@ private:
         std::vector<std::shared_ptr<Group> > propulsionSystem;
         for (int i = 0; i < 4; i++) {
             auto servo = m_loader.load(PROJECT_SOURCE_DIR"/assets/thruster.obj");
-            servo->name="servo"+std::to_string(i);
+            m_servo[i] = servo;
             auto propeller = m_loader.load(PROJECT_SOURCE_DIR"/assets/propeller.obj");
-            propeller->name="propeller"+std::to_string(i);
+            m_propeller[i] = propeller;
             servo->add(propeller);
             auto pos = thrusterPositions[i];
             servo->position=pos;
