@@ -32,8 +32,7 @@ struct SharedState {
     Vector3d desiredForce{Vector3d::Zero()}; // controller -> control loop
 };
 
-// Polls the PS5 controller at a fixed period and writes the stick force to shared.desiredForce.
-// The controller (and SDL) is created inside the thread, so all SDL calls stay on that thread.
+
 std::jthread startController(SharedState& shared, std::chrono::milliseconds period) {
     return std::jthread([&shared, period](std::stop_token stop) {
         Ps5Controller controller;
@@ -52,8 +51,7 @@ std::jthread startController(SharedState& shared, std::chrono::milliseconds peri
     });
 }
 
-// Runs the vessel model at a fixed sampling time until a stop is requested.
-// The vessel is moved into the thread, so the thread owns it.
+
 std::jthread startSimulator(ThreeDof vessel, SharedState& shared, std::chrono::milliseconds sampleTime) {
     return std::jthread([vessel = std::move(vessel), &shared, sampleTime](std::stop_token stop) mutable {
         const double dt = std::chrono::duration<double>(sampleTime).count();

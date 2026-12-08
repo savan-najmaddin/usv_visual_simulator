@@ -20,7 +20,6 @@ using namespace threepp;
 
 using json = nlohmann::json;
 
-
 class SimulationObject {
 public:
     SimulationObject(const std::string &filepath, const Vector3 &initialPosition) {
@@ -77,7 +76,6 @@ int main() {
     auto conn = server.accept(); // block until a client connects
 
     PerspectiveCamera camera(50.f, canvas.aspect(), 0.1f, 2000.f);
-    // Third-person camera: fixed offset behind and above the boat (scene units)
     const float cameraBehind = 30.f;
     const float cameraAbove = 12.f;
 
@@ -97,7 +95,6 @@ int main() {
     object.scaleObject(2);
 
     sceneManager.addToScene(object.getObject());
-    Vector3 idealPos{0, 0, 0};
 
 
     PerspectiveCamera boatCamera(50.f, canvas.aspect(), 0.01, 1000);
@@ -145,7 +142,7 @@ int main() {
 
         while (!stop.stop_requested()) {
             int n = conn->read(buffer);
-            if (n <= 0) break; // connection closed
+            if (n <= 0) break;
 
             message.append(buffer.begin(), buffer.begin() + n); // bytes -> text
 
@@ -153,11 +150,11 @@ int main() {
             while ((newline = message.find('\n')) != std::string::npos) {
                 json parsed = json::parse(message.substr(0, newline)); // text -> JSON
                 States states;
-                states.rpm = parsed["rpm"]; // JSON -> struct
+                states.rpm = parsed["rpm"];
                 states.angle = parsed["angle"];
                 states.states = parsed["states"];
                 autoStates.set(states);
-                message.erase(0, newline + 1); // drop the used message
+                message.erase(0, newline + 1); 
             }
         }
     });
@@ -177,7 +174,6 @@ int main() {
         }
         hud.setHeading(heading);
 
-        // Third-person view: behind the bow direction (north = +x, east = +z, see USV::setPose)
         const Vector3& boat = usv.getUSV()->position;
         camera.position.set(boat.x - cameraBehind * std::cos(heading), boat.y + cameraAbove,
                             boat.z - cameraBehind * std::sin(heading));
